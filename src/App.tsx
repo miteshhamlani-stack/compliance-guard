@@ -33,7 +33,6 @@ import {
 import { MediaScanner, type ScanMetadata } from './components/MediaScanner'
 import { generateComplianceCertificate } from './utils/pdfReportGenerator'
 import { useAuth } from './context/AuthContext'
-import { NavbarUser } from './components/NavbarUser'
 import { ToolShellLayout } from './components/layout/ToolShellLayout'
 import { OnboardingModal } from './components/OnboardingModal'
 import { AuthModal } from './components/AuthModal'
@@ -309,96 +308,77 @@ function App() {
         message="Sign in or create a free 30-day trial account to audit advertisements."
       />
       <div className="app-shell">
-        <div className="compliance-ruleset-toolbar">
-          <div className="compliance-ruleset-controls">
-          <details className="ruleset-details">
-            <summary
-              className="alignment-badge ruleset-badge"
-              aria-label={`Ruleset ${ruleset.version}. Updated ${ruleset.lastUpdated}. Show active regulatory references`}
-            >
-              <span className="alignment-dot live-dot" />
-              Ruleset: {ruleset.version}
-              <Info size={13} />
-            </summary>
-            <section className="ruleset-popover" aria-label="Regulatory ruleset details">
-              <div className="popover-heading">
-                <span className="popover-icon"><FileCheck size={16} /></span>
-                <div>
-                  <strong>Active regulatory ruleset</strong>
-                  <span>{ruleset.version} · Updated {ruleset.lastUpdated}</span>
-                </div>
-              </div>
-              <div className="popover-circulars">
-                {ruleset.circulars.map((circular) => (
-                  <div className="popover-circular" key={circular}>
-                    <Check size={13} />
-                    <span>{circular}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="popover-citations">
-                <strong>Configured citations</strong>
-                {ruleset.citations.map((citation) => (
-                  <p key={`${citation.authority}-${citation.reference}`}>
-                    <b>{citation.authority}</b> · {citation.reference}
-                    <span>{citation.description}</span>
-                  </p>
-                ))}
-              </div>
-              <div className="popover-links">
-                {ruleset.metadataSources.map((source) => (
-                  <a
-                    key={`${source.authority}-${source.url}`}
-                    href={source.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {source.authority} references <ExternalLink size={12} />
-                  </a>
-                ))}
-              </div>
-              <p className="popover-note">
-                Ruleset references are configured for {ruleset.lastUpdated}. Independently
-                verify active Gazette notifications and circular applicability
-                before relying on an audit.
-              </p>
-            </section>
-          </details>
-          <span className="ruleset-updated">
-            <Calendar size={12} />
-            Updated: {ruleset.lastUpdated}
-          </span>
-          </div>
-          <div className="compliance-toolbar-actions">
-            <nav className="compliance-section-links" aria-label="Compliance Guard sections">
-              <a href="#checker">Ad checker</a>
-              <a href="#how-it-works">How it works</a>
-            </nav>
-            <NavbarUser />
-          </div>
-        </div>
-
       <div id="top" className="compliance-main-content">
-        <section className="hero">
-          <div className="eyebrow">
-            <span className="eyebrow-icon"><Shield size={14} /></span>
-            MUTUAL FUND MARKETING &amp; COMPLIANCE
+        <div className="compact-context-strip" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--surface-card)', border: '1px solid var(--border-subtle)', borderRadius: '12px', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <div className="eyebrow" style={{ margin: 0 }}>
+              <span className="eyebrow-icon"><Shield size={13} /></span>
+              MARKETING COMPLIANCE WORKSPACE
+            </div>
+            <span style={{ width: '1px', height: '20px', background: 'var(--border-subtle)' }} aria-hidden="true" />
+            <details className="ruleset-details" style={{ display: 'inline-block' }}>
+              <summary
+                className="alignment-badge ruleset-badge"
+                aria-label={`Ruleset ${ruleset.version}. Updated ${ruleset.lastUpdated}. Show active regulatory references`}
+              >
+                <span className="alignment-dot live-dot" />
+                Ruleset: {ruleset.version}
+                <Info size={13} />
+              </summary>
+              <section className="ruleset-popover" aria-label="Regulatory ruleset details">
+                <div className="popover-heading">
+                  <span className="popover-icon"><FileCheck size={16} /></span>
+                  <div>
+                    <strong>Active regulatory ruleset</strong>
+                    <span>{ruleset.version} · Updated {ruleset.lastUpdated}</span>
+                  </div>
+                </div>
+                <div className="popover-circulars">
+                  {ruleset.circulars.map((circular) => (
+                    <div className="popover-circular" key={circular}>
+                      <Check size={13} />
+                      <span>{circular}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="popover-citations">
+                  <strong>Configured citations</strong>
+                  {ruleset.citations.map((citation) => (
+                    <p key={`${citation.authority}-${citation.reference}`}>
+                      <b>{citation.authority}</b> · {citation.reference}
+                      <span>{citation.description}</span>
+                    </p>
+                  ))}
+                </div>
+                <div className="popover-links">
+                  {ruleset.metadataSources.map((source) => (
+                    <a
+                      key={`${source.authority}-${source.url}`}
+                      href={source.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {source.authority} references <ExternalLink size={12} />
+                    </a>
+                  ))}
+                </div>
+                <p className="popover-note">
+                  Ruleset references are configured for {ruleset.lastUpdated}. Independently
+                  verify active Gazette notifications and circular applicability
+                  before relying on an audit.
+                </p>
+              </section>
+            </details>
+            <span className="ruleset-updated" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--text-secondary)' }}>
+              <Calendar size={12} />
+              Updated: {ruleset.lastUpdated}
+            </span>
           </div>
-          <h1>
-            Compliance Guard
-            <br />
-            <span>market-ready audits.</span>
-          </h1>
-          <p>
-            Automated Multilingual Compliance Audit for Financial Creatives &amp;
-            Video Reels.
-          </p>
-          <div className="hero-note">
-            <span className="privacy-dot" />
-            Private by design <span className="note-divider">·</span> An instant,
-            on-device first-pass check
-          </div>
-        </section>
+          <nav className="compliance-section-links" aria-label="Compliance Guard sections" style={{ display: 'flex', alignItems: 'center', gap: '16px', fontSize: '12px', fontWeight: '600' }}>
+            <a href="#checker" style={{ color: 'var(--brand-secondary)', textDecoration: 'none' }}>Ad Checker</a>
+            <a href="#how-it-works" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>How it works</a>
+          </nav>
+        </div>
 
         <section className="workspace" id="checker">
           <div className="section-heading">

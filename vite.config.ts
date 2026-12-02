@@ -3,8 +3,8 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
-export default defineConfig(({ command }) => ({
-  base: command === 'serve' ? '/' : '/compliance-guard/',
+export default defineConfig({
+  base: './',
   plugins: [react(), tailwindcss()],
   optimizeDeps: {
     exclude: ['pdfjs-dist'],
@@ -31,4 +31,4 @@ export default defineConfig(({ command }) => ({
       },
     },
   },
-}))
+})
