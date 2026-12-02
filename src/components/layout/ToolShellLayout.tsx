@@ -18,7 +18,7 @@ export function ToolShellLayout({
         <div className="tool-shell-container tool-shell-header-inner">
           <div className="tool-shell-header-brand">
             <a className="tool-shell-logo" href="../" title="Back to Applications" aria-label="Back to Applications">
-              <img src="./sbisif-logo.png" alt="Portal Home" width="40" height="40" />
+              <img src="./sbisif-logo.png" alt="Applications Home" width="40" height="40" />
             </a>
             <span className="tool-shell-divider" aria-hidden="true" />
             <span className="tool-shell-title">{title}</span>
