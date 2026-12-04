@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Building2, ShieldCheck, UserRound } from 'lucide-react'
-import { useAuth, type UserProfile } from '../context/AuthContext'
+import { useAuth } from '../context/AuthContext'
 
 export function OnboardingModal() {
   const { user, profile, updateProfile } = useAuth()
-  const [entityType, setEntityType] = useState<UserProfile['entity_type']>(profile?.entity_type ?? 'mfd')
+  const [entityType, setEntityType] = useState<'mfd' | 'amc'>(profile?.entity_type === 'amc' || profile?.entity_type === 'bank_nbfc' ? 'amc' : 'mfd')
   const [arnNumber, setArnNumber] = useState(profile?.arn_number ?? '')
   const [amcName, setAmcName] = useState(profile?.amc_name ?? '')
   const [isSaving, setIsSaving] = useState(false)

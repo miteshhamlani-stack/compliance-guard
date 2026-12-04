@@ -22,7 +22,7 @@ export interface UserProfile {
   mobile: string | null
   trial_ends_at: string | null
   total_scans: number | null
-  entity_type: 'mfd' | 'amc' | null
+  entity_type: 'mfd' | 'amc' | 'bank_nbfc' | null
   arn_number: string | null
   amc_name: string | null
   onboarding_completed: boolean
@@ -95,7 +95,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     const profileTrialEnd = data?.trial_ends_at ? new Date(data.trial_ends_at) : defaultTrialEnd()
-    const profileEntityType = data?.entity_type ?? (user.user_metadata?.entity_type === 'amc' ? 'amc' : user.user_metadata?.entity_type === 'mfd' ? 'mfd' : null)
+    const rawEntityType = data?.entity_type ?? user.user_metadata?.entity_type
+    const profileEntityType = rawEntityType === 'amc' || rawEntityType === 'mfd' || rawEntityType === 'bank_nbfc' ? rawEntityType : null
+    const defaultActiveEntity: 'mfd' | 'amc' = profileEntityType === 'amc' || profileEntityType === 'bank_nbfc' ? 'amc' : 'mfd'
     const isProfileAdmin = ADMIN_EMAILS.includes(user.email?.toLowerCase() ?? '') || data?.subscription_tier === 'admin'
     const storedAdminEntity = isProfileAdmin
       ? window.localStorage.getItem('compliance-guard-admin-entity')
@@ -116,7 +118,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setActiveEntityType(
       storedAdminEntity === 'amc' || storedAdminEntity === 'mfd'
         ? storedAdminEntity
-        : profileEntityType ?? 'mfd',
+        : defaultActiveEntity,
     )
     setTrialEndsAt(profileTrialEnd)
     setTotalScans(data?.total_scans ?? 0)
@@ -206,8 +208,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const previousProfile = profile
     setProfile(nextProfile as UserProfile)
     if (fields.entity_type) {
-      setActiveEntityType(fields.entity_type)
-      if (isAdmin) window.localStorage.setItem('compliance-guard-admin-entity', fields.entity_type)
+      const nextActive = fields.entity_type === 'amc' || fields.entity_type === 'bank_nbfc' ? 'amc' : 'mfd'
+      setActiveEntityType(nextActive)
+      if (isAdmin) window.localStorage.setItem('compliance-guard-admin-entity', nextActive)
     }
     const { error } = await supabase.from('user_profiles').upsert({
       id: session.user.id,
