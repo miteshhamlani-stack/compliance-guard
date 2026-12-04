@@ -168,3 +168,32 @@
     padding-bottom: 12px;
   }
 }
+
+.google-sign-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 0 10px;
+  color: #FFFFFF;
+  background: #003366;
+  border: 1px solid #003366;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 150ms ease;
+}
+
+.google-sign-in:hover {
+  background: #002244;
+}
+
+@media (max-width: 600px) {
+  .google-sign-in {
+    padding: 0 6px;
+    font-size: 8px;
+  }
+}
+
