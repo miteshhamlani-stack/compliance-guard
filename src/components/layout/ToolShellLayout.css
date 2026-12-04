@@ -172,15 +172,14 @@
 .google-sign-in {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 32px;
-  padding: 0 10px;
+  gap: 8px;
+  padding: 8px 18px;
   color: #FFFFFF;
   background: #003366;
   border: 1px solid #003366;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 700;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   transition: background 150ms ease;
@@ -192,8 +191,8 @@
 
 @media (max-width: 600px) {
   .google-sign-in {
-    padding: 0 6px;
-    font-size: 8px;
+    padding: 6px 12px;
+    font-size: 11px;
   }
 }
 
