@@ -169,24 +169,45 @@
   }
 }
 
-.google-sign-in {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
-  color: #FFFFFF;
-  background: #003366;
-  border: 1px solid #003366;
-  border-radius: 9999px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 150ms ease;
+.dark .tool-shell-accent {
+  display: none !important;
 }
 
-.google-sign-in:hover {
-  background: #002244;
+.dark body,
+.dark .tool-shell {
+  background: #0D0E12 radial-gradient(ellipse 80% 40% at 50% 0%, rgba(251, 191, 36, 0.08), transparent 70%) !important;
+}
+
+.dark .google-sign-in {
+  background: #FBBF24 !important;
+  color: #0D0E12 !important;
+  border-color: #FBBF24 !important;
+}
+.dark .google-sign-in:hover {
+  background: #E5A93B !important;
+}
+
+.dark .scan-mode-option {
+  background: #14161D !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #F3F4F6 !important;
+}
+.dark .scan-mode-option strong {
+  color: #F3F4F6 !important;
+}
+.dark .scan-mode-option small {
+  color: #9CA3AF !important;
+}
+.dark .scan-mode-option.selected {
+  background: #1B1E27 !important;
+  border-color: #FBBF24 !important;
+  color: #F3F4F6 !important;
+}
+.dark .scan-mode-option.selected strong {
+  color: #F3F4F6 !important;
+}
+.dark .scan-mode-option.selected small {
+  color: #9CA3AF !important;
 }
 
 @media (max-width: 600px) {
