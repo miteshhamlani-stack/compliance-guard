@@ -245,3 +245,31 @@
   border-color: var(--brand-primary);
 }
 
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: var(--surface-page);
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0;
+  transition: background 150ms ease, color 150ms ease;
+}
+@media (min-width: 768px) {
+  .theme-toggle-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+}
+.theme-toggle-btn:hover {
+  background: var(--surface-card);
+  color: var(--brand-primary);
+}

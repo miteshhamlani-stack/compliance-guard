@@ -1,5 +1,6 @@
 import { useState, useEffect, type ReactNode } from 'react'
 import { NavbarUser } from '../NavbarUser'
+import { Sun, Moon } from 'lucide-react'
 import './ToolShellLayout.css'
 
 interface ToolShellLayoutProps {
@@ -12,7 +13,12 @@ export function ToolShellLayout({
   children,
 }: ToolShellLayoutProps) {
   const [theme, setThemeState] = useState<string>(() => {
-    return typeof window !== 'undefined' ? (localStorage.getItem('sbisif-theme') || 'light') : 'light'
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('sbisif-theme')
+      if (stored === 'dark' || stored === 'light') return stored
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+    return 'dark'
   })
   const [textScale, setTextScaleState] = useState<string>(() => {
     return typeof window !== 'undefined' ? (localStorage.getItem('sbisif-text-scale') || '100') : '100'
@@ -20,13 +26,46 @@ export function ToolShellLayout({
 
   useEffect(() => {
     const root = document.documentElement
-    if (theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+
+    const applyTheme = (t: string) => {
+      if (t === 'dark') {
+        root.classList.add('dark')
+      } else {
+        root.classList.remove('dark')
+      }
+    }
+
+    const stored = localStorage.getItem('sbisif-theme')
+    if (stored === 'dark' || stored === 'light') {
+      applyTheme(stored)
+    } else {
+      applyTheme(mediaQuery.matches ? 'dark' : 'light')
+    }
+
+    const handler = (e: MediaQueryListEvent) => {
+      if (!localStorage.getItem('sbisif-theme')) {
+        applyTheme(e.matches ? 'dark' : 'light')
+      }
+    }
+    mediaQuery.addEventListener('change', handler)
+    return () => mediaQuery.removeEventListener('change', handler)
+  }, [])
+
+  useEffect(() => {
+    const root = document.documentElement
+    if (theme === 'dark') {
       root.classList.add('dark')
+      localStorage.setItem('sbisif-theme', 'dark')
     } else {
       root.classList.remove('dark')
+      localStorage.setItem('sbisif-theme', 'light')
     }
-    localStorage.setItem('sbisif-theme', theme)
   }, [theme])
+
+  const toggleTheme = () => {
+    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'))
+  }
 
   useEffect(() => {
     const root = document.documentElement
@@ -57,35 +96,15 @@ export function ToolShellLayout({
               <span aria-hidden="true" />
               100% Browser-Private · Zero Server
             </span>
-            <div className="theme-switcher" role="group" aria-label="Theme switcher">
-              <button
-                type="button"
-                aria-label="Light mode"
-                aria-pressed={theme === 'light'}
-                title="Light mode"
-                onClick={() => setThemeState('light')}
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-              </button>
-              <button
-                type="button"
-                aria-label="Dark mode"
-                aria-pressed={theme === 'dark'}
-                title="Dark mode"
-                onClick={() => setThemeState('dark')}
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-              </button>
-              <button
-                type="button"
-                aria-label="System theme"
-                aria-pressed={theme === 'system'}
-                title="System theme"
-                onClick={() => setThemeState('system')}
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="theme-toggle-btn"
+            >
+              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
             <button
               type="button"
               className="text-scale-btn"
@@ -111,4 +130,5 @@ export function ToolShellLayout({
     </div>
   )
 }
+
 
