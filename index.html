@@ -1,6 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" suppressHydrationWarning>
   <head>
+    <script>
+      (function() {
+        try {
+          var theme = localStorage.getItem('sbisif-theme') || 'light';
+          var textScale = localStorage.getItem('sbisif-text-scale') || '100';
+          if (textScale === '112') {
+            document.documentElement.style.setProperty('--font-scale', '1.12');
+            document.documentElement.classList.add('text-scale-112');
+          }
+          if (theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="./sbisif-logo.png" />
     <link rel="apple-touch-icon" href="./sbisif-logo.png" />
@@ -14,6 +31,7 @@
     <title>Compliance Guard</title>
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <div id="root"></div>
     <script type="module" src="./src/main.tsx"></script>
   </body>

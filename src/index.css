@@ -77,6 +77,78 @@
   color: var(--foreground);
   background: var(--background);
 }
+.dark {
+  color-scheme: dark;
+  --surface-page: #0D0E12;
+  --surface-card: #14161D;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-primary: #F3F4F6;
+  --text-secondary: #9CA3AF;
+  --brand-primary: #FBBF24;
+  --brand-primary-hover: #F59E0B;
+  --brand-secondary: #10B981;
+  --brand-accent: #FBBF24;
+  --background: #0D0E12;
+  --foreground: #F3F4F6;
+  --card: #14161D;
+  --card-foreground: #F3F4F6;
+  --popover: #14161D;
+  --popover-foreground: #F3F4F6;
+  --primary: #FBBF24;
+  --primary-foreground: #0D0E12;
+  --secondary: #10B981;
+  --secondary-foreground: #0D0E12;
+  --muted: #1E222B;
+  --muted-foreground: #9CA3AF;
+  --accent: #252A35;
+  --accent-foreground: #F3F4F6;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #FBBF24;
+  --sbisif-navy: var(--brand-primary);
+  --sbisif-navy-hover: var(--brand-primary-hover);
+  --sbisif-accent: var(--brand-accent);
+  --sbisif-canvas: var(--surface-page);
+  --sbisif-surface: var(--surface-card);
+  --sbisif-border: var(--border-subtle);
+  --sbisif-text: var(--text-primary);
+  --sbisif-muted: var(--text-secondary);
+  --sbisif-text-muted: var(--text-secondary);
+  --sbisif-navy-soft: var(--muted);
+  --sbisif-navy-border: var(--secondary);
+}
+
+.text-scale-112 {
+  font-size: 1.12rem;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--brand-primary);
+  color: var(--text-on-primary, #0D0E12);
+  padding: 8px 16px;
+  z-index: 100;
+  border-radius: 0 0 8px 0;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 * {
   box-sizing: border-box;
