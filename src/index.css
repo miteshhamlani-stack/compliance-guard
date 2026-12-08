@@ -31,6 +31,8 @@
   --brand-accent: #E67E22;
   --surface-page: #F4F6F9;
   --surface-card: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #F8FAFC;
   --border-subtle: #D5DCE4;
   --text-primary: #0F172A;
   --text-secondary: #334155;
@@ -81,7 +83,9 @@
   color-scheme: dark;
   --surface-page: #0D0E12;
   --surface-card: #14161D;
-  --border-subtle: rgba(255, 255, 255, 0.08);
+  --bg-card: #14161D;
+  --bg-elevated: #1C1F2A;
+  --border-subtle: rgba(255, 255, 255, 0.1);
   --text-primary: #F3F4F6;
   --text-secondary: #9CA3AF;
   --brand-primary: #FBBF24;
@@ -104,7 +108,7 @@
   --accent-foreground: #F3F4F6;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
-  --border: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.1);
   --input: rgba(255, 255, 255, 0.12);
   --ring: #FBBF24;
   --sbisif-navy: var(--brand-primary);
@@ -118,6 +122,51 @@
   --sbisif-text-muted: var(--text-secondary);
   --sbisif-navy-soft: var(--muted);
   --sbisif-navy-border: var(--secondary);
+}
+
+/* Dark mode workspace cards, panels, dropzones, tabs, clause cards, select dropdowns, modals */
+.dark .workspace,
+.dark .panel,
+.dark .card,
+.dark .modal,
+.dark .auth-modal,
+.dark .profile-settings-modal,
+.dark .onboarding-modal,
+.dark .dropzone,
+.dark .transcript-panel,
+.dark .document-preview,
+.dark .scanner-findings,
+.dark .executive-scorecard,
+.dark .status-card,
+.dark .score-card,
+.dark .rewrite-card,
+.dark select,
+.dark input,
+.dark textarea,
+.dark .sample-button,
+.dark .scan-mode-option,
+.dark .scan-again,
+.dark .copy-button,
+.dark .workspace-action-pill,
+.dark .workspace-jump-btn,
+.dark .user-dropdown {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+.dark .transcript-tabs,
+.dark .workspace-context-bar,
+.dark .document-preview img,
+.dark .document-preview iframe,
+.dark .document-preview video,
+.dark .video-audit-player,
+.dark .highlighted-copy,
+.dark .rewrite-text,
+.dark .trust-note {
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
 }
 
 .text-scale-112 {
